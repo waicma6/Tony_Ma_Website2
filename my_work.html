@@ -1,0 +1,297 @@
+<!--<html>
+    <head>
+        <link href="style.css" rel="stylesheet" />
+          <link rel="stylesheet" href="style.css">
+          <link rel="stylesheet" href="matrix2.css">
+         <script src="https://d3js.org/d3.v7.min.js"></script>
+      
+       
+    </head>
+ <body>
+
+
+
+        <section id="vis-scatterplot">
+            This is my section
+        </section>
+
+        <section id="vis-matrix">
+          <h2>matrix</h2>  
+        </section>
+        
+        <script src="src/scatterplot.js"></script>
+       <script src="matrix2.js"></script>
+
+
+
+
+    </body>
+</html> -->
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Visits Bar Chart</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .chart-container {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            max-width: 700px;
+            width: 100%;
+        }
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        h1 {
+            margin: 0;
+            color: #333;
+            font-size: 1.5rem;
+        }
+        .sort-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        label {
+            font-weight: 600;
+            color: #555;
+        }
+        select {
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            background-color: #f9f9f9;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        select:focus {
+            outline: none;
+            border-color: steelblue;
+            box-shadow: 0 0 0 2px rgba(70, 130, 180, 0.2);
+        }
+        svg {
+            display: block;
+            margin: 0 auto;
+        }
+        .bar {
+            fill: steelblue;
+            transition: fill 0.3s;
+        }
+        .bar:hover {
+            fill: #1e5d8a;
+            filter: brightness(1.1);
+        }
+        text {
+            font-size: 12px;
+            fill: #333;
+        }
+        .axis-label {
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .tooltip {
+            position: absolute;
+            padding: 8px 12px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            border-radius: 4px;
+            font-size: 14px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+    </style>
+</head>
+<body>
+    <div class="chart-container">
+        <div class="chart-header">
+            <h1>Visits by Country</h1>
+            <div class="sort-controls">
+                <label for="sort-select">Sort by:</label>
+                <select id="sort-select">
+                    <option value="alphabetical">Alphabetical</option>
+                    <option value="freq-asc">Freq and Ascending</option>
+                    <option value="freq-desc">Freq and Descending</option>
+                </select>
+            </div>
+        </div>
+        <section id="vis-barchart"></section>
+    </div>
+
+    <div class="tooltip" id="tooltip"></div>
+
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script>
+        // Data: places and visit counts
+        const data = [
+            { place: "Japan", visits: 3 },
+            { place: "China", visits: 10 },
+            { place: "US", visits: 4 },
+            { place: "UK", visits: 6 },
+            { place: "Kr", visits: 10 }
+        ];
+
+        // Set dimensions
+        const width = 600;
+        const height = 400;
+        const margin = { top: 20, right: 20, bottom: 50, left: 50 };
+
+        // Create SVG
+        const svg = d3.select("#vis-barchart")
+            .append("svg")
+            .attr("width", width)
+            .attr("height", height)
+            .attr("viewBox", `0 0 ${width} ${height}`);
+
+        // Create tooltip
+        const tooltip = d3.select("#tooltip");
+
+        // Scales
+        const x = d3.scaleBand()
+            .range([margin.left, width - margin.right])
+            .padding(0.1);
+
+        const y = d3.scaleLinear()
+            .range([height - margin.bottom, margin.top]);
+
+        // Axes
+        const xAxis = svg.append("g")
+            .attr("transform", `translate(0, ${height - margin.bottom})`);
+
+        const yAxis = svg.append("g")
+            .attr("transform", `translate(${margin.left}, 0)`);
+
+        // Labels
+        svg.append("text")
+            .attr("class", "axis-label")
+            .attr("x", width / 2)
+            .attr("y", height - 10)
+            .attr("text-anchor", "middle")
+            .text("Country");
+
+        svg.append("text")
+            .attr("class", "axis-label")
+            .attr("transform", "rotate(-90)")
+            .attr("x", -height / 2)
+            .attr("y", 15)
+            .attr("text-anchor", "middle")
+            .text("Number of Visits");
+
+        // Function to update the chart based on sort order
+        function updateChart(sortOrder) {
+            let sortedData;
+            
+            // Sort data based on selected option
+            switch(sortOrder) {
+                case "alphabetical":
+                    sortedData = [...data].sort((a, b) => d3.ascending(a.place, b.place));
+                    break;
+                case "freq-asc":
+                    sortedData = [...data].sort((a, b) => d3.ascending(a.visits, b.visits));
+                    break;
+                case "freq-desc":
+                    sortedData = [...data].sort((a, b) => d3.descending(a.visits, b.visits));
+                    break;
+                default:
+                    sortedData = data;
+            }
+
+            // Update scales
+            x.domain(sortedData.map(d => d.place));
+            y.domain([0, d3.max(sortedData, d => d.visits)]).nice();
+
+            // Update axes with transitions
+            xAxis.transition()
+                .duration(750)
+                .call(d3.axisBottom(x));
+                
+            yAxis.transition()
+                .duration(750)
+                .call(d3.axisLeft(y));
+
+            // Bind data to bars
+            const bars = svg.selectAll(".bar")
+                .data(sortedData, d => d.place);
+
+            // Remove old bars
+            bars.exit()
+                .transition()
+                .duration(500)
+                .attr("y", y(0))
+                .attr("height", 0)
+                .remove();
+
+            // Update existing bars
+            bars.transition()
+                .duration(750)
+                .attr("x", d => x(d.place))
+                .attr("y", d => y(d.visits))
+                .attr("height", d => y(0) - y(d.visits))
+                .attr("width", x.bandwidth());
+
+            // Add new bars
+            bars.enter()
+                .append("rect")
+                .attr("class", "bar")
+                .attr("x", d => x(d.place))
+                .attr("y", y(0))
+                .attr("height", 0)
+                .attr("width", x.bandwidth())
+                .on("mouseover", function(event, d) {
+                    tooltip
+                        .style("opacity", 1)
+                        .html(`<strong>${d.place}</strong><br>Visits: ${d.visits}`)
+                        .style("left", (event.pageX + 10) + "px")
+                        .style("top", (event.pageY - 30) + "px");
+                    
+                    d3.select(this)
+                        .transition()
+                        .duration(200)
+                        .attr("fill", "#1e5d8a");
+                })
+                .on("mouseout", function() {
+                    tooltip.style("opacity", 0);
+                    
+                    d3.select(this)
+                        .transition()
+                        .duration(200)
+                        .attr("fill", "steelblue");
+                })
+                .transition()
+                .duration(750)
+                .attr("y", d => y(d.visits))
+                .attr("height", d => y(0) - y(d.visits));
+        }
+
+        // Initial render
+        updateChart("alphabetical");
+
+        // Add event listener for dropdown
+        d3.select("#sort-select").on("change", function() {
+            updateChart(this.value);
+        });
+    </script>
+</body>
+</html>

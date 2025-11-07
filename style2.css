@@ -1,0 +1,37 @@
+header, section {
+    margin: 2em auto;
+    width: min(75em, 100%);
+    background-color: antiquewhite;
+    padding: min(2em, 15%);
+    border-radius: 1em;
+}
+
+nav {
+    margin: 1em auto 1em auto;
+    width: min(1000px, 100%);
+    font-size: 1.5em;
+}
+
+nav ul {
+    display: flex;
+    align-items: center;
+    list-style-type: none;
+    gap: 2em;
+}
+
+nav p:first-child{
+    margin-right: auto;
+    font-size: 1.5em;
+}
+
+.intro_button {
+    display: inline-block;
+    text-decoration: none;
+    color: white;
+    background-color: lightsalmon;
+    padding: .75em 1em;
+    margin-top: 0em;
+    border-radius: .5em;
+    font-weight: 600;
+}
+
