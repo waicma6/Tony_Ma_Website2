@@ -1,58 +1,68 @@
 (function(){
-const data = {
+    const data = {
         "nodes": [
-            { "id": "Photography", "group": 2 },
-            { "id": "Installation", "group": 2 },
-            { "id": "Critical Theory", "group": 2 },
-            { "id": "Art Philosophy", "group": 2 },
-            { "id": "Life Drawing", "group": 2 },
+            // Green nodes - Main Categories (Layer 1)
+            { "id": "Politics", "group": 2 },
+            { "id": "Competitions", "group": 2 },
             { "id": "Performance", "group": 2 },
-            { "id": "Decisive Moment", "group": 1 },
-            { "id": "Middle Finger", "group": 1 },
-            { "id": "QR Code Room", "group": 1 },
-            { "id": "Renaissance Art", "group": 1 },
-            { "id": "Perspective", "group": 1 },
-            { "id": "Somatic", "group": 1 },
-            { "id": "Ansel Adams", "group": 3 },
-            { "id": "Diego Velázquez", "group": 3 },
-            { "id": "Koala", "group": 3 },
-            { "id": "Alva Noë", "group": 3 },
-            { "id": "Karl Marx", "group": 3 },
-            { "id": "Faijai", "group": 3 }
+            { "id": "Art Philosophy", "group": 2 },
+            { "id": "Personal Identity", "group": 2 },
+            { "id": "Critical Theory", "group": 2 },
+            
+            // Blue nodes - Concepts (Layer 2)
+            { "id": "Private vs Public", "group": 1 },
+            { "id": "Sport Psychology", "group": 1 },
+            { "id": "Commercial vs Theatre", "group": 1 },
+            { "id": "Subjective vs Objective", "group": 1 },
+            { "id": "Agency", "group": 1 },
+            { "id": "Liberation", "group": 1 },
+            
+            // Orange nodes - Influences (Layer 3)
+            { "id": "Hannah Arendt", "group": 3 },
+            { "id": "Bill Beswick", "group": 3 },
+            { "id": "Charles Wong", "group": 3 },
+            { "id": "Alva Noe", "group": 3 },
+            { "id": "John Locke", "group": 3 },
+            { "id": "Karl Marx", "group": 3 }
         ],
         "links": [
-            { "source": "Decisive Moment", "target": "Photography" },
-            { "source": "Middle Finger", "target": "Installation" },
-            { "source": "QR Code Room", "target": "Critical Theory" },
-            { "source": "Renaissance Art", "target": "Art Philosophy" },
-            { "source": "Perspective", "target": "Life Drawing" },
-            { "source": "Somatic", "target": "Performance" },
-            { "source": "Photography", "target": "Installation" },
-            { "source": "Photography", "target": "Critical Theory" },
-            { "source": "Photography", "target": "Art Philosophy" },
-            { "source": "Photography", "target": "Life Drawing" },
-            { "source": "Photography", "target": "Performance" },
-            { "source": "Installation", "target": "Critical Theory" },
-            { "source": "Installation", "target": "Art Philosophy" },
-            { "source": "Installation", "target": "Life Drawing" },
-            { "source": "Installation", "target": "Performance" },
-            { "source": "Critical Theory", "target": "Art Philosophy" },
-            { "source": "Critical Theory", "target": "Life Drawing" },
-            { "source": "Critical Theory", "target": "Performance" },
-            { "source": "Art Philosophy", "target": "Life Drawing" },
-            { "source": "Art Philosophy", "target": "Performance" },
-            { "source": "Life Drawing", "target": "Performance" },
-            { "source": "Ansel Adams", "target": "Photography" },
-            { "source": "Diego Velázquez", "target": "Life Drawing" },
-            { "source": "Koala", "target": "Installation" },
-            { "source": "Alva Noë", "target": "Art Philosophy" },
-            { "source": "Karl Marx", "target": "Critical Theory" },
-            { "source": "Faijai", "target": "Performance" }
+            // Layer 1 to Layer 2 connections
+            { "source": "Politics", "target": "Private vs Public" },
+            { "source": "Competitions", "target": "Sport Psychology" },
+            { "source": "Performance", "target": "Commercial vs Theatre" },
+            { "source": "Art Philosophy", "target": "Subjective vs Objective" },
+            { "source": "Personal Identity", "target": "Agency" },
+            { "source": "Critical Theory", "target": "Liberation" },
+            
+            // Layer 2 to Layer 3 connections
+            { "source": "Private vs Public", "target": "Hannah Arendt" },
+            { "source": "Sport Psychology", "target": "Bill Beswick" },
+            { "source": "Commercial vs Theatre", "target": "Charles Wong" },
+            { "source": "Subjective vs Objective", "target": "Alva Noe" },
+            { "source": "Agency", "target": "John Locke" },
+            { "source": "Liberation", "target": "Karl Marx" },
+            
+            // Connect green nodes to each other (main categories are interconnected)
+            { "source": "Politics", "target": "Competitions" },
+            { "source": "Politics", "target": "Performance" },
+            { "source": "Politics", "target": "Art Philosophy" },
+            { "source": "Politics", "target": "Personal Identity" },
+            { "source": "Politics", "target": "Critical Theory" },
+            { "source": "Competitions", "target": "Performance" },
+            { "source": "Competitions", "target": "Art Philosophy" },
+            { "source": "Competitions", "target": "Personal Identity" },
+            { "source": "Competitions", "target": "Critical Theory" },
+            { "source": "Performance", "target": "Art Philosophy" },
+            { "source": "Performance", "target": "Personal Identity" },
+            { "source": "Performance", "target": "Critical Theory" },
+            { "source": "Art Philosophy", "target": "Personal Identity" },
+            { "source": "Art Philosophy", "target": "Critical Theory" },
+            { "source": "Personal Identity", "target": "Critical Theory" }
         ]
     };
 
-    const svgWidth = 800;
-    const svgHeight = 600;
+    const svgWidth = 1000;  // Increased width for better spacing
+    const svgHeight = 700;  // Increased height for better spacing
 
     const svg = d3.select("#vis-nodelink")
         .append("svg")
@@ -72,22 +82,40 @@ const data = {
     svg.call(zoom);
 
     // Add reset zoom button
-    const resetButton = d3.select("body")
+    const resetButton = d3.select("#vis-nodelink")
         .append("button")
         .text("Reset Zoom")
         .style("position", "absolute")
-        .style("top", "10px")
-        .style("left", "10px")
+        .style("margin-top", "10px")
+        .style("padding", "5px 10px")
         .on("click", () => {
             svg.transition()
                 .duration(750)
                 .call(zoom.transform, d3.zoomIdentity);
         });
 
+    // Initialize simulation with better forces for 3-layer layout
     const simulation = d3.forceSimulation(data.nodes)
-        .force("link", d3.forceLink().id(d => d.id).distance(100))
-        .force("charge", d3.forceManyBody().strength(-300))
-        .force("center", d3.forceCenter(svgWidth / 2, svgHeight / 2));
+        .force("link", d3.forceLink().id(d => d.id).distance(120))
+        .force("charge", d3.forceManyBody().strength(-400))
+        .force("center", d3.forceCenter(svgWidth / 2, svgHeight / 2))
+        .force("x", d3.forceX().strength(0.1))
+        .force("y", d3.forceY().strength(0.1))
+        .force("collision", d3.forceCollide().radius(20));
+
+    // Set initial positions for better layer organization
+    data.nodes.forEach(node => {
+        if (node.group === 2) { // Green - Top layer
+            node.x = Math.random() * svgWidth;
+            node.y = 100 + Math.random() * 50;
+        } else if (node.group === 1) { // Blue - Middle layer
+            node.x = Math.random() * svgWidth;
+            node.y = svgHeight / 2 + Math.random() * 50;
+        } else { // Orange - Bottom layer
+            node.x = Math.random() * svgWidth;
+            node.y = svgHeight - 100 + Math.random() * 50;
+        }
+    });
 
     const link = g.append("g")
         .attr("class", "links")
@@ -95,7 +123,9 @@ const data = {
         .data(data.links)
         .enter().append("line")
         .attr("class", "link")
-        .attr("stroke", "black");
+        .attr("stroke", "#999")
+        .attr("stroke-width", 1.5)
+        .attr("stroke-opacity", 0.6);
 
     const node = g.append("g")
         .attr("class", "nodes")
@@ -111,14 +141,14 @@ const data = {
 
     node.append("circle")
         .attr("class", "node")
-        .attr("r", 8)
+        .attr("r", 10)
         .attr("fill", d => d.group === 1 ? "blue" : d.group === 2 ? "green" : "orange")
+        .attr("stroke", "#fff")
+        .attr("stroke-width", 2)
         .on("click", function(event, d) {
-            // Prevent drag event from firing when clicking
             event.stopPropagation();
             
-            // Zoom to the clicked node
-            const [[x0, y0], [x1, y1]] = [[d.x - 50, d.y - 50], [d.x + 50, d.y + 50]];
+            const [[x0, y0], [x1, y1]] = [[d.x - 80, d.y - 80], [d.x + 80, d.y + 80]];
             svg.transition()
                 .duration(750)
                 .call(zoom.transform, d3.zoomIdentity
@@ -127,11 +157,17 @@ const data = {
                     .translate(-(x0 + x1) / 2, -(y0 + y1) / 2));
         });
 
+    // Add text labels with better positioning
     node.append("text")
         .text(d => d.id)
         .attr("x", 0)
-        .attr("y", 15)
-        .style("pointer-events", "none"); // Make text not interfere with clicks
+        .attr("y", 20)
+        .attr("text-anchor", "middle")
+        .style("font-size", "10px")
+        .style("font-family", "Arial, sans-serif")
+        .style("pointer-events", "none")
+        .style("fill", "#333")
+        .style("font-weight", "bold");
 
     simulation
         .nodes(data.nodes)

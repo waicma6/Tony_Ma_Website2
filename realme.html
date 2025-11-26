@@ -1,0 +1,197 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Me - Tony Monk</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background-color: #ffffff !important;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .realme-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background-color: #ffffff;
+        }
+        
+        .realme-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .realme-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+        
+        .personal-info, .personal-photos {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .personal-photos img {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .info-section {
+            margin-bottom: 30px;
+        }
+        
+        .info-section h3 {
+            color: #333;
+            margin-bottom: 15px;
+            border-left: 4px solid #333;
+            padding-left: 15px;
+        }
+        
+        .info-section p {
+            line-height: 1.6;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        
+        /* Competition items - event and ranking on separate lines */
+        .competition-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .competition-list li {
+            margin-bottom: 15px;
+            padding: 12px 0;
+            line-height: 1.6;
+        }
+        
+        .competition-event {
+            display: block;
+            font-weight: normal;
+            margin-bottom: 5px;
+        }
+        
+        .competition-ranking {
+            display: block;
+            font-weight: bold;
+            color: #333;
+            margin-left: 20px;
+        }
+        
+        .competition-list li:not(:last-child) {
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        /* Highlight the current page in navigation */
+        .subpage[href="real_me.html"] {
+            font-weight: bold;
+            color: #000;
+            border-bottom: 2px solid #000;
+        }
+        
+        @media (max-width: 768px) {
+            .realme-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .competition-list li {
+                font-size: 14px;
+                padding: 10px 0;
+            }
+        }
+    </style>
+</head>
+<body style="background-color: #ffffff;">
+    <header>
+        <nav id="main">
+            <ul>
+                <p>Tony Ma</p>
+                <a class="subpage" href="index.html">Home</a>
+                <a class="subpage" href="about_me.html">About me</a>
+                <a class="subpage" href="my_work.html">Gallery</a>
+                 <a class="subpage" href="contact.html">Contact</a>
+                
+            </ul>
+        </nav>
+    </header>
+
+    <div class="realme-container">
+        <div class="realme-header">
+            <h1>Tony Ma Wai Ching</h1>
+            <p></p>
+        </div>
+        
+        <div class="realme-content">
+            <div class="personal-info">
+                <div class="info-section">
+                    <h3>Competitions</h3>
+                    <ul class="competition-list">
+                        <li>
+                            <span class="competition-event">• 2024 Roma International Freestyle Cup</span>
+                            <span class="competition-ranking">3rd place</span>
+                        </li>
+                        <li>
+                            <span class="competition-event">• 2023 Superball World Freestyle Football Championship </span>
+                            <span class="competition-ranking">4th place</span>
+                        </li>
+                        <li>
+                            <span class="competition-event">• 2021 Superball World Freestyle Football Championship </span>
+                            <span class="competition-ranking">3rd place</span>
+                        </li>
+                        <li>
+                            <span class="competition-event">• 2019 Chinese Freestyle Football Championship</span>
+                            <span class="competition-ranking">1st Runner-up</span>
+                        </li>
+                        <li>
+                            <span class="competition-event">• 2018 Hong Kong Freestyle Football Championship</span>
+                            <span class="competition-ranking">Champion</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="info-section">
+                    <h3>Performance</h3>
+                    <p>• 2025 Cathay Chinese New Year Parade</p>
+                    <p>• 2025 National Games</p>
+                    <p>• 2025 World Football Summit Hong Kong</p>
+                    <p>• 2025 HSBC Annual Dinner</p>
+                    <p>• 2024 LigaF Half-time Show</p>
+                    <p>• 2024 AIRSIDE UEFA Euro-The 12th Man</p>
+                    <p>• 2024 NINA Mall Athlete Meeting</p>
+                    <p>• 2024 PSG Academy Hong Kong Ceremony</p>
+                    <p>• 2019, 2021, 2022 Hong Kong Sports Expo</p>
+                    <p>• 2020, 2021 Tai Kwun</p>
+                    <p>• Mall Performances (Fasion Walk, Habour City, Telford Plaza, East Point City, New Town Plaza etc.)</p>
+                </div>
+                
+                <div class="info-section">
+                    <h3>WFFA Community Leader of Hong Kong</h3>
+                    <p>I am the current official Hong Kong Community Leader of World Freestyle Football Association, the world governing body of the sport. I am responsible for the growth of the sport in Hong Kong and also the communication between Hong Kong freestyle Football community and the association.</p>
+                </div>
+                
+                <div class="info-section">
+                    <h3>Coaching</h3>
+                    <p>I have coached people from kids to elderly, from primary schools to universities</p>
+                </div>
+            </div>
+            
+            <div class="personal-photos">
+                <img src="roma.JPG" alt="Tony Monk in casual setting">
+                <div class="photo-caption">
+                    <h3>Rome, 2024</h3>
+                    <p></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -30,9 +30,9 @@
 
 
 
-<!DOCTYPE html>
+<!--<!DOCTYPE html>
 <html lang="en">
-<head>
+<head> 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Interactive Visits Bar Chart</title>
@@ -291,6 +291,223 @@
         // Add event listener for dropdown
         d3.select("#sort-select").on("change", function() {
             updateChart(this.value);
+        });
+    </script>
+</body>
+</html>-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Work - Tony Monk</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background-color: #ffffff;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+        
+        .gallery-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .gallery-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .gallery-header h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+        
+        .gallery-header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+        
+        /* Masonry grid that adapts to image sizes */
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 15px;
+        }
+        
+        .photo-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            background: transparent;
+        }
+        
+        .photo-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .photo-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Fill the container without distortion */
+            transition: transform 0.3s ease;
+            display: block;
+        }
+        
+        .photo-item:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* Size classes for grid layout */
+        .photo-item.regular {
+            aspect-ratio: 1; /* Square */
+        }
+        
+        .photo-item.wide {
+            grid-column: span 2;
+            aspect-ratio: 2 / 1; /* Wide rectangle */
+        }
+        
+        .photo-item.tall {
+            grid-row: span 2;
+            aspect-ratio: 1 / 2; /* Tall rectangle */
+        }
+        
+        .photo-item.large {
+            grid-column: span 2;
+            grid-row: span 2;
+            aspect-ratio: 1; /* Large square */
+        }
+        
+        /* Overlay effect on hover */
+        .photo-item::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            border-radius: 12px;
+            pointer-events: none;
+        }
+        
+        .photo-item:hover::after {
+            opacity: 1;
+        }
+        
+        /* Highlight the current page in navigation */
+        .subpage[href="my_work.html"] {
+            font-weight: bold;
+            color: #000;
+            border-bottom: 2px solid #000;
+        }
+        
+        @media (max-width: 768px) {
+            .photo-gallery {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            
+            .photo-item.wide,
+            .photo-item.large {
+                grid-column: span 1;
+                aspect-ratio: 1;
+            }
+            
+            .photo-item.tall {
+                grid-row: span 1;
+                aspect-ratio: 1;
+            }
+            
+            .gallery-container {
+                padding: 20px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav id="main">
+            <ul>
+                <p>Tony Ma</p>
+                <a class="subpage" href="index.html">Home</a>
+                <a class="subpage" href="about_me.html">About me</a>
+                <a class="subpage" href="realme.html">CV</a>
+                <a class="subpage" href="my_work.html">Gallery</a>
+                <a class="subpage" href="contact.html">Contact</a>
+               
+            </ul>
+        </nav>
+    </header>
+
+    <div class="gallery-container">
+        <div class="gallery-header">
+          
+            <p></p>
+        </div>
+        
+        <div class="photo-gallery">
+            <!-- Photos will be automatically added by JavaScript -->
+        </div>
+    </div>
+
+    <script>
+        // Photo data with optimized size assignments
+        const photos = [
+            { src: 'photos/sb1.JPG', alt: 'Competition moment', size: 'regular' },
+            { src: 'photos/dormund1.JPG', alt: 'Performance action', size: 'regular' },
+            { src: 'photos/selffab1.JPG', alt: 'Training session', size: 'tall' },
+            { src: 'photos/calf2.jpg', alt: 'Event performance', size: 'regular' },
+            { src: 'photos/sb3.JPG', alt: 'Championship moment', size: 'wide' },
+            { src: 'photos/yeahmusic1.jpg', alt: 'Coaching demonstration', size: 'tall' },
+            { src: 'photos/calf1.jpg', alt: 'Award ceremony', size: 'regular' },
+            { src: 'photos/indo1.jpg', alt: 'Stage performance', size: 'regular' },
+            { src: 'photos/capybara1.jpg', alt: 'Practice session', size: 'regular' },
+            { src: 'photos/airside1.JPG', alt: 'Team event', size: 'wide' },
+            { src: 'photos/inspiringhk1.JPG', alt: 'International competition', size: 'regular' },
+            { src: 'photos/cu1.jpg', alt: 'Final performance', size: 'large' }
+        ];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const gallery = document.querySelector('.photo-gallery');
+            
+            // Create photo items
+            photos.forEach(photo => {
+                const photoItem = document.createElement('div');
+                photoItem.className = `photo-item ${photo.size}`;
+                
+                const img = document.createElement('img');
+                img.src = photo.src;
+                img.alt = photo.alt;
+                img.loading = 'lazy';
+                
+                photoItem.appendChild(img);
+                gallery.appendChild(photoItem);
+            });
+
+            // Hover enhancement
+            const photoItems = document.querySelectorAll('.photo-item');
+            photoItems.forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    this.style.zIndex = '10';
+                });
+                
+                item.addEventListener('mouseleave', function() {
+                    this.style.zIndex = '1';
+                });
+            });
         });
     </script>
 </body>
